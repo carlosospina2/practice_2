@@ -1,0 +1,252 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0a0a0a;
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section {
+  padding: 100px 0;
+}
+
+.center {
+  text-align: center;
+}
+
+.header {
+  background: rgba(0, 0, 0, 0.95);
+  padding: 15px 0;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(184, 115, 51, 0.3);
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nav__logo {
+  font-family: "Playfair Display", serif;
+  font-size: 1.6rem;
+}
+.nav__logo span {
+  color: #b87333;
+}
+.nav__list {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+}
+.nav__link {
+  text-decoration: none;
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 400;
+  transition: 0.3s;
+}
+.nav__link:hover {
+  color: #b87333;
+}
+.nav__checkbox, .nav__toggle {
+  display: none;
+}
+
+.hero {
+  position: relative;
+  height: 80vh;
+  background: url("https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&q=80&w=1600") center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.hero__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+}
+.hero__content {
+  position: relative;
+  z-index: 1;
+}
+.hero__title {
+  font-family: "Playfair Display", serif;
+  font-size: 4rem;
+  margin-bottom: 15px;
+}
+
+.btn {
+  padding: 12px 30px;
+  background: #b87333;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+.btn:hover {
+  background: rgb(144.0680851064, 90.0425531915, 39.9319148936);
+}
+
+.section__title {
+  font-family: "Playfair Display", serif;
+  font-size: 2.8rem;
+  color: #b87333;
+  margin-bottom: 50px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  height: 300px;
+  border: 1px solid rgba(184, 115, 51, 0.2);
+}
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.gallery-item .gallery-label {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+  padding: 20px;
+  text-align: center;
+  font-weight: 600;
+  color: #b87333;
+}
+.gallery-item:hover img {
+  transform: scale(1.1);
+}
+
+.footer {
+  background: #050505;
+  padding-top: 80px;
+  border-top: 1px solid #1a1a1a;
+}
+.footer__wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  padding-bottom: 50px;
+}
+.footer__logo {
+  font-family: "Playfair Display", serif;
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+.footer__logo span {
+  color: #b87333;
+}
+.footer__main p {
+  color: #a0a0a0;
+  max-width: 300px;
+}
+.footer h4 {
+  color: #b87333;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+.footer__contacts p {
+  color: #a0a0a0;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+}
+.footer .social-icons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.footer .social-link {
+  color: white;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: 0.3s;
+}
+.footer .social-link:hover {
+  color: #b87333;
+  padding-left: 5px;
+}
+.footer__bottom {
+  border-top: 1px solid #1a1a1a;
+  padding: 30px 0;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #444;
+}
+
+@media (max-width: 1024px) {
+  .nav__toggle {
+    display: block;
+  }
+  .nav__toggle span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: white;
+    margin: 5px;
+  }
+  .nav__list {
+    position: fixed;
+    top: 70px;
+    left: -100%;
+    flex-direction: column;
+    background: #000;
+    width: 100%;
+    height: 100vh;
+    text-align: center;
+    padding-top: 50px;
+    transition: 0.4s;
+  }
+  .nav__checkbox:checked ~ .nav__list {
+    left: 0;
+  }
+}
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.schedule-table th, .schedule-table td {
+  padding: 15px;
+  border: 1px solid #222;
+  text-align: left;
+}
+.schedule-table th {
+  background: #b87333;
+  color: white;
+}/*# sourceMappingURL=styles.css.map */
